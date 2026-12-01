@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ingeniería Biomédica - UNSXX</title>
+    <meta name="description" content="Carrera de Ingeniería Biomédica - Universidad Nacional Siglo XX" />
+    <link rel="stylesheet" href="./bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+     <style>
+      body {
+        background-color: rgb(203, 202, 210);
+      }
+      .seccion-porque {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1.5rem 2rem;
+        margin-top: 1.5rem;
+        text-align: justify;
+        line-height: 1.6;
+      }
+      .seccion-porque h2 {
+        color: #4a90e2;
+        font-weight: 700;
+        text-align: left;
+        margin-bottom: 1.25rem;
+      }
+      .seccion-porque li {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Perfil Profesional y Campo laboral */
+      .bloque-info {
+        background-color: #fff;
+        border-radius: 1rem;
+        border-top: 5px solid #4a90e2;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        padding: 1.5rem 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .bloque-info h2 {
+        color: #4a90e2;
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+      }
+      .bloque-info p {
+        text-align: justify;
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+      .bloque-info .btn {
+        align-self: flex-start;
+        padding-left: 0;
+        font-weight: 600;
+        color: #4a90e2;
+      }
+      .bloque-info .btn:hover {
+        color: #2f6fb8;
+        text-decoration: underline;
+      }
+      .bloque-info ul {
+        padding-left: 1.25rem;
+        margin-bottom: 0;
+        line-height: 1.8;
+      }
+      .bloque-info li::marker {
+        color: #4a90e2;
+      }
+
+      /* Plan de Estudios */
+      .seccion-plan {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 1.5rem 2rem 2rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .seccion-plan h2 {
+        color: #3498db;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-align: center;
+        padding-bottom: 0.75rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e5e8ec;
+      }
+      .plan-acordeon .accordion-item {
+        border: 0;
+        border-radius: 0.5rem;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .plan-acordeon .accordion-button,
+      .plan-acordeon .accordion-button:not(.collapsed) {
+        background-color: #3498db;
+        color: #fff;
+        font-weight: 700;
+        text-transform: uppercase;
+        box-shadow: none;
+        padding: 1.1rem 1.5rem;
+      }
+      .plan-acordeon .accordion-button::before {
+        content: "\2713";
+        margin-right: 0.7rem;
+      }
+      .plan-acordeon .accordion-button::after {
+        filter: brightness(0) invert(1);
+      }
+      .plan-acordeon .accordion-button:focus-visible {
+        outline: 3px solid #1f5f8f;
+        outline-offset: -3px;
+      }
+      .plan-acordeon .accordion-body {
+        background-color: #f7faff;
+        padding: 1.5rem;
+      }
+      .plan-acordeon .table {
+        background-color: #fff;
+        margin-bottom: 0;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .plan-acordeon .table th {
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .plan-acordeon .table th:first-child,
+      .plan-acordeon .table td:first-child {
+        text-align: left;
+        padding-left: 1rem;
+      }
+      .plan-acordeon .table td {
+        padding-top: 0.8rem;
+        padding-bottom: 0.8rem;
+      }
+
+      /* Pie de página: Ubícanos / Redes Sociales / Contacto */
+      .pie {
+        background: linear-gradient(135deg, #1c3a78 0%, #2a5298 100%);
+        color: #fff;
+        padding: 3rem 0;
+        margin-top: 2rem;
+      }
+      .pie h2 {
+        position: relative;
+        font-size: 1.9rem;
+        font-weight: 700;
+        padding-bottom: 0.7rem;
+        margin-bottom: 1.5rem;
+      }
+      .pie h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 62px;
+        height: 3px;
+        background-color: #3b9cf5;
+      }
+      .pie .mapa {
+        height: 312px;
+        border-radius: 0.4rem;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .pie .mapa iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .pie .red-social {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        background-color: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 0.9rem 1.3rem;
+        border-radius: 0.3rem;
+        margin-bottom: 1rem;
+        transition: background-color 0.2s;
+      }
+      .pie .red-social:hover,
+      .pie .red-social:focus-visible {
+        background-color: rgba(255, 255, 255, 0.3);
+        color: #fff;
+      }
+      .pie .red-social i {
+        font-size: 1.6rem;
+        width: 1.8rem;
+        text-align: center;
+        line-height: 1;
+      }
+      .pie .contacto {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .pie .contacto li {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        margin-bottom: 1.1rem;
+      }
+      .pie .contacto i {
+        color: #3b9cf5;
+        font-size: 1.4rem;
+        line-height: 1.3;
+      }
+      .pie .contacto a {
+        color: #fff;
+        text-decoration: none;
+      }
+      .pie .contacto a:hover {
+        text-decoration: underline;
+      }
+      .contador-visitas {
+        display: table;
+        margin: 1.25rem auto 0;
+        padding: 0.3rem 0.7rem;
+        background-color: #04141c;
+        color: #3ff;
+        font-family: monospace;
+        font-size: 1.7rem;
+        letter-spacing: 0.35rem;
+        text-shadow: 0 0 8px #3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+
+          <!-- Banner principal -->
+          <img class="img-fluid" src="/imagenes/imagen6.png" alt="Carrera de Grado Ingeniería Biomédica"/>
+
+          <h3 class="h4 text-center text-sans-serif">Tecnologia de innovacion al Servicio de la sociedad</h3>
+
+          <!-- Misión / Imagen / Visión -->
+          <div class="row">
+            <div class="col-4">
+              <h2>Mision</h2>
+              <p>"tiene como mision formar profecionales organicos, cientificos y con profundo compromiso social,
+                desarrollando un proceso holistico para solucionar los problemas fundamentales"
+              </p>
+              
+            </div>
+            <div class="col-4">
+              <img class="img-fluid rounded-circle" src="/imagenes/Imagen2.png" alt="Imagen de la carrera"/>
+            </div>
+            <div class="col-4">
+              <h2>Vision</h2>
+              <p>"ser una carrera lider a nivel nacional e internacional en la formacion 
+                de ingenieros biomedicos innovadores, con impacto positivo en la salud global y local, excelencia academica y practica"</p>
+              
+            </div>
+          </div>
+
+          <!-- ¿Por qué estudiar Ingeniería Biomédica en la UNSXX? -->
+          <section class="seccion-porque">
+            <h2>¿Por qué estudiar Ingeniería Biomédica en la UNSXX?</h2>
+            <p>Estudiar Ingeniería Biomédica en la Universidad Nacional Siglo XX (UNSXX) ofrece una oportunidad única para desarrollar una carrera en el cruce de la tecnología y la medicina. A continuación, algunas razones para elegir esta universidad para tu formación en esta disciplina:</p>
+            <ol>
+              <li>
+                <strong>Formación en un Campo de Alto Impacto Social y de Salud:</strong>
+                La Ingeniería Biomédica es una carrera que busca mejorar la calidad de vida de las personas, desarrollando tecnología para diagnóstico, tratamiento y rehabilitación. La UNSXX ofrece un enfoque que combina tecnología avanzada y un sentido de responsabilidad social, formando ingenieros que contribuyan a mejorar el sistema de salud, especialmente en regiones con recursos limitados.
+              </li>
+              <li>
+                <strong>Docentes Capacitados y Prácticas en Tecnología Biomédica:</strong>
+                La UNSXX cuenta con profesores y especialistas en ingeniería, salud y tecnología biomédica. Además, los estudiantes tienen acceso a laboratorios y prácticas donde pueden trabajar con dispositivos médicos, tecnologías de diagnóstico y equipos de rehabilitación. Este enfoque práctico permite aplicar los conocimientos teóricos en situaciones reales.
+              </li>
+              <li>
+                <strong>Enfoque en el Desarrollo Local y Nacional:</strong>
+                La universidad se enfoca en formar ingenieros biomédicos que respondan a las necesidades del sistema de salud en Bolivia y la región, donde existe una creciente demanda de tecnologías médicas accesibles. Los estudiantes pueden participar en proyectos que buscan soluciones tecnológicas para problemas de salud en áreas de difícil acceso o con limitaciones en infraestructura médica.
+              </li>
+              <li>
+                <strong>Oportunidades de Investigación y Especialización:</strong>
+                La Ingeniería Biomédica es un campo en constante evolución. La UNSXX impulsa la investigación en áreas como bioinstrumentación, imagenología médica, ingeniería de rehabilitación y biotecnología. Los estudiantes pueden participar en investigaciones innovadoras y tener la posibilidad de especializarse en áreas de interés, contando con una base sólida de conocimientos.
+              </li>
+            </ol>
+            <p>Estudiar Ingeniería Biomédica en la UNSXX es ideal para aquellos que desean mejorar la salud y el bienestar de la sociedad mediante la tecnología.
+              La carrera ofrece una formación integral, que prepara a los estudiantes para innovar y contribuir en un sector que tiene un impacto directo en la calidad de vida de las personas.
+            </p>
+          </section>
+
+          <!-- Perfil profesional / Campo laboral -->
+          <div class="row g-4 mt-1 mb-2">
+            <div class="col-12 col-md-6">
+              <div class="bloque-info">
+                <h2>Perfil Profesional</h2>
+                <p>Un ingeniero biomédico es un profesional altamente capacitado que integra conocimientos de ingeniería, biología y medicina para diseñar, desarrollar y mejorar tecnologías y dispositivos que mejoren la atención médica y la calidad de vida. Este profesional trabaja en la intersección de la ingeniería y las ciencias de la vida, aplicando principios de diseño y análisis para resolver problemas complejos en el ámbito de la salud.</p>
+                <a class="btn" href="#" role="button">Ver Detalles »</a><br>
+                <h3>Conocimientos Tecnicos</h3>
+                <li>Capacidad para diseñar y desarrollar dispositivos médicos y tecnologías biomédicas.</li>
+                  <li>Competencia en el uso de software y herramientas de modelado y simulación.</li><br>
+                <h4>Innovación y Creatividad:</h4>
+                <li>Habilidad para desarrollar soluciones tecnológicas novedosas y avanzadas.</li>
+                  <li>Capacidad para pensar de manera creativa y abordar problemas de manera innovadora.</li><br>
+                <h5>Ética Profesional y Responsabilidad Social:</h5>
+                <li>Fuerte compromiso con la ética profesional.</li>
+                <li>Conciencia y responsabilidad social en la mejora de la accesibilidad y la equidad en la atención sanitaria.</li>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="bloque-info">
+                <h2>Campo laboral</h2>
+                <a class="btn" href="#" role="button">Ver Detalles »</a>
+                <h3>Industria de Dispositivos Médicos</h3>
+                <li>Diseño y Desarrollo de Dispositivos: Trabajar en el diseño, desarrollo y prueba de dispositivos médicos como marcapasos, prótesis, máquinas de diálisis, y más.</li>
+                <li>Control de Calidad: Asegurar que los dispositivos cumplan con los estándares de calidad y seguridad.</li>
+                <li>Regulación y Cumplimiento: Asegurar que los productos cumplan con las regulaciones locales e internacionales, como las de la FDA o la CE.</li>
+                <li>Gestión de Equipos Médicos: Supervisar la instalación, mantenimiento y reparación de equipos médicos en hospitales y clínicas.</li>
+                <li>Evaluación de Tecnologías Médicas: Evaluar la eficacia y seguridad de nuevas tecnologías para su implementación en entornos clínicos.</li>
+                <li>Capacitación y Soporte Técnico: Capacitar a los profesionales de la salud en el uso de equipos médicos y proporcionar soporte técnico.</li>
+                <h4>Investigacion y Desarrollo</h4>
+                <li>Consultoría en Tecnología Médica: Asesorar a instituciones de salud y empresas en la adquisición y utilización de tecnologías médicas.</li>
+                <li>Consultoría en Regulación: Ayudar a las empresas a navegar por los procesos de aprobación regulatoria para dispositivos médicos.</li>
+              </div>
+            </div>
+          </div>
+           <!-- Modalidades de Admisión / Titulación -->
+          <div class="row g-4 mb-2">
+            <div class="col-12 col-md-6">
+              <div class="bloque-info">
+                <h2>Modalidades de Admisión.</h2>
+                <ul>
+                  <li>Prueba de Suficiencia Académica (PSA).</li>
+                  <li>El Curso Pre Universitario (CPU).</li>
+                  <li>Admisión Especial (Excelencia Académica, Cultura y Deporte).</li>
+                  <li>Admisión por Convenios (Administrado por Dirección General de Extensión).</li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="bloque-info">
+                <h2>Modalidades de Titulación.</h2>
+                <ul>
+                  <li>Tesís de Grado.</li>
+                  <li>Proyecto de Grado.</li>
+                  <li>Trabajo Dirigido.</li>
+                  <li>Excelencia Académica.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+                 <!-- Plan de Estudios -->
+          <section class="seccion-plan">
+            <h2>Plan de Estudios</h2>
+            <div class="accordion plan-acordeon" id="planEstudios">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#anio1" aria-expanded="true" aria-controls="anio1">Primer año</button>
+              </h3>
+              <div id="anio1" class="accordion-collapse collapse show" data-bs-parent="#planEstudios">
+                <div class="accordion-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr><th>N°</th><th>Materia</th><th>Teoria</th><th>Practica</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>FÍSICA I-II Y LABORATORIO</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>2</td><td>QUÍMICA GENERAL Y ORGÁNICA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>3</td><td>ALGEBRA SUPERIOR Y LINEAL</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>4</td><td>CALCULO I-II</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>5</td><td>PROGRAMACIÓN Y ALGORITMOS</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>6</td><td>METODOLOGÍA DE LA INVESTIGACIÓN Y ESTADISTICA APLICADA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>7</td><td>HISTORIA DEL MOVIMIENTO OBRERO I</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>8</td><td>FILOSOFÍA</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>9</td><td>INGLES TECNICO I</td><td>1</td><td>1</td><td>2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#anio2" aria-expanded="false" aria-controls="anio2">Segundo año</button>
+              </h3>
+              <div id="anio2" class="accordion-collapse collapse" data-bs-parent="#planEstudios">
+                <div class="accordion-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr><th>N°</th><th>Materia</th><th>Teoria</th><th>Practica</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>ECUACIONES DIFERENCIALES</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>2</td><td>BIOQUIMICA Y BIOINGENIERIA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>3</td><td>FUNDAMENTOS DE LA INGENIERIA BIOMEDICA E INGENIERIA CLINICA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>4</td><td>BIOINFORMATICA Y METODOS COMPUTACIONALES</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>5</td><td>CIRCUITOS ELECTRICOS, ELECTRONICOS Y SENSORES</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>6</td><td>ANATOMIA Y FISIOLOGIA HUMANA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>7</td><td>HISTORIA DEL MOVIMIENTO OBRERO II</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>8</td><td>ECONOMIA POLITICA</td><td>1</td><td>1</td><td>2</td></tr>
+                        <tr><td>9</td><td>INGLES TECNICO II</td><td>1</td><td>1</td><td>2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#anio3" aria-expanded="false" aria-controls="anio3">Tercer año</button>
+              </h3>
+              <div id="anio3" class="accordion-collapse collapse" data-bs-parent="#planEstudios">
+                <div class="accordion-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr><th>N°</th><th>Materia</th><th>Teoria</th><th>Practica</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>BIOINSTRUMENTALIZACION, REPARACION Y MANTENIMIENTO DE EQUIPOSBIOMENDICOS</td><td>3</td><td>3</td><td>6</td></tr>
+                        <tr><td>2</td><td>MICROPROCESADORES Y PROCEDIMIENTOS DIGITAL DE SEÑALESBIOMEDICOS</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>3</td><td>BIOMATERIALES Y BIOMECANICA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>4</td><td>SISTEMAS BIOMEDICOS Y ANALISIS DE SEÑALES</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>5</td><td>ELECTRONICA PARA INGENIERIA BIOMEDICA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>6</td><td>DISEÑO Y CALCULO DE INFRAESTRUCTURA HOSPITALARIA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>7</td><td>FORMACION SOCIAL BOLIVIANA</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>8</td><td>LEGISLACION SOCIAL BOLIVIANA</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>9</td><td>POLITICA NACIONAL</td><td>2</td><td>0</td><td>2</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#anio4" aria-expanded="false" aria-controls="anio4">Cuarto año</button>
+              </h3>
+              <div id="anio4" class="accordion-collapse collapse" data-bs-parent="#planEstudios">
+                <div class="accordion-body">
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr><th>N°</th><th>Materia</th><th>Teoria</th><th>Practica</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>INGENIERIA DE REAHABILITACION Y RECUPERACION</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>2</td><td>IMAGENES BIOMEDICAS, DIAGNOSTICO Y TELEMEDICINA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>3</td><td>SISTEMA DE CONTROL EN INGENIERIA BIOMEDICA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>4</td><td>INGENIERIA DE TEJIDOS Y ORGANOS BIOARTIFICIALES</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>5</td><td>GESTION DE MANTENIMIENTO HOSPITALARIA</td><td>2</td><td>2</td><td>4</td></tr>
+                        <tr><td>6</td><td>ETICA Y GESTION EN PROYECTOS DE DISEÑO BIOMEDICO</td><td>2</td><td>1</td><td>3</td></tr>
+                        <tr><td>7</td><td>PRACTICA - PRE PROFESIONAL EN INGENIEIRA BIOMEDICA</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>8</td><td>POLITICA ECONOMICA NACIONAL</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>9</td><td>TESIS POLITICA</td><td>2</td><td>0</td><td>2</td></tr>
+                        <tr><td>9</td><td>DIRECCION POLITICA</td><td>2</td><td>0</td><td>2</td></tr>
+                      </tbody>
+                  </table>
+                </div>
+                </div>
+              </div>
+            </div>
+            </div>
+            
+          </section>
+
+          <!-- Tarjetas con imágenes -->
+          <div class="row">
+            <div class="col-4">
+              <div class="card">
+                <img class="card-img-top" src="/imagenes/Imagen3.png" alt="Director de la carrera"/>
+                <div class="card-body">
+                  <h5 class="card-title">Director de la carrera Ing. Efrain Miranda de Ingenieria BioMedica</h5>
+                
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="card">
+                <img class="card-img-top" src="/imagenes/Imagen4.png" alt="Carrera de Ingeniería Biomédica"/>
+                <div class="card-body">
+                  <h5 class="card-title">Carrera de Ingenieria Biomedica UNSXX Llallagua</h5>
+                 
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="card">
+                <img class="card-img-top" src="/imagenes/Imagen5.png" alt="Carrera de Ingeniería Biomédica"/>
+                <div class="card-body">
+                  <h5 class="card-title">Carrera de Ingenieria Biomedica UNSXX Llallagua</h5>
+               
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de página: Ubícanos / Redes Sociales / Contacto -->
+    <footer class="pie">
+      <div class="container">
+        <div class="row g-5">
+
+          <div class="col-12 col-lg-4">
+            <h2>Ubícanos</h2>
+            <div class="mapa">
+              <!-- Para un pin exacto: en Google Maps, Compartir > Insertar un mapa, y reemplaza el src de este iframe -->
+              <iframe title="Ubicación de la Universidad Nacional Siglo XX en Llallagua"
+                src="https://maps.google.com/maps?q=Universidad%20Nacional%20Siglo%20XX%20Llallagua%20Bolivia&amp;output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <h2>Redes Sociales</h2>
+            <!-- Reemplaza cada href="#" por el enlace real de la carrera -->
+            <a class="red-social" href="#" target="_blank" rel="noopener">
+              <i class="bi bi-facebook" aria-hidden="true"></i><span>Síguenos en Facebook</span>
+            </a>
+            <a class="red-social" href="#" target="_blank" rel="noopener">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i><span>Escríbenos por WhatsApp</span>
+            </a>
+            <a class="red-social" href="#" target="_blank" rel="noopener">
+              <i class="bi bi-youtube" aria-hidden="true"></i><span>Suscríbete en YouTube</span>
+            </a>
+            <a class="red-social" href="#" target="_blank" rel="noopener">
+              <i class="bi bi-tiktok" aria-hidden="true"></i><span>Síguenos en TikTok</span>
+            </a>
+            <!-- Contador de visitas: pega aquí el código de tu servicio de contador.
+                 Ejemplo con el mismo estilo: <div class="contador-visitas">000000</div> -->
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <h2>Contacto</h2>
+            <ul class="contacto">
+              <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Calle Campero N° 36, Llallagua Potosi Bolivia</span></li>
+              <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+59125820222">02-5820222</a></li>
+              <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Edificio Camiri calle Comercio Esq. Yanacocha, La Paz Bolivia</span></li>
+              <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:+59122406090">02-2406090</a></li>
+              <li><i class="bi bi-clock-fill" aria-hidden="true"></i><span>Lunes a Viernes: 08:00 am - 18:00 pm</span></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+
+    <script src="./bootstrap.bundle.min.js"></script>
+  </body>
+</html>
